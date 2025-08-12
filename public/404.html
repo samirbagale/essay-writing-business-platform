@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting...</title>
+    <script>
+      // SPA Routing for static sites
+      // This handles Next.js static export routing
+      (function () {
+        // Get the current path
+        var pathname = window.location.pathname;
+
+        // Remove trailing slash if present (except for root)
+        if (pathname.length > 1 && pathname.endsWith('/')) {
+          pathname = pathname.slice(0, -1);
+        }
+
+        // Save the URL to localStorage
+        sessionStorage.setItem('redirect', pathname);
+
+        // Redirect to the home page
+        window.location.href = '/';
+      })();
+    </script>
+  </head>
+  <body>
+    <h1>Redirecting to application...</h1>
+  </body>
+</html>

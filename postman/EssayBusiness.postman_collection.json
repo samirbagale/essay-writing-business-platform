@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "Essay Business API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "a3f2f2a4-5c22-4e49-b3d0-essay-business"
+  },
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/auth/user",
+          "host": ["{{baseUrl}}"],
+          "path": ["auth", "user"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"YourNewPassword123!\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let ok = false;",
+              "try {",
+              "  const res = pm.response.json();",
+              "  const token = res?.responseObject?.accessToken || '';",
+              "  pm.environment.set('accessToken', token);",
+              "  ok = !!token;",
+              "} catch (e) { ok = false }",
+              "pm.test('Captured accessToken', function () { pm.expect(ok).to.be.true; });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth - Forgot Password",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/users/forget-password",
+          "host": ["{{baseUrl}}"],
+          "path": ["users", "forget-password"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user@example.com\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Reset Password",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/users/reset-password",
+          "host": ["{{baseUrl}}"],
+          "path": ["users", "reset-password"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{resetToken}}\",\n  \"password\": \"YourNewPassword123!\",\n  \"confirmPassword\": \"YourNewPassword123!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Users - Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/users/profile/",
+          "host": ["{{baseUrl}}"],
+          "path": ["users", "profile", ""]
+        }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "{{baseUrl}}" },
+    { "key": "accessToken", "value": "{{accessToken}}" },
+    { "key": "resetToken", "value": "{{resetToken}}" }
+  ]
+}
+
